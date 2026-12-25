@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 집 책 음원</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBF4E8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="책 음원">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBF4E8; --card: #FFFEFA; --desk: #E9E0D0;
+    --ink: #3A2E22; --muted: #6B5A48; --line: #E8DCCB; --dash: #C9B8A2;
+    --wood: #C79A6B; --wood-dark: #9E7248;
+    --navy: #3A2E22; --yellow: #FFD35C; --yellow-soft: #FFF1C9;
+    --mint: #3E9C7D; --mint-ink: #1F5C48; --mint-soft: #DDF3EA;
+    --a-bg: #E3EEFC; --a-ink: #1F4677; --a-line: #9CB9E3; --a-dot: #6F9BD8;
+    --b-bg: #FCE4DF; --b-ink: #8A2A18; --b-line: #F2B8AC; --b-dot: #E0806B;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--desk); }
+  body { margin: 0; font-family: 'Gowun Dodum', sans-serif; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  button { font-family: inherit; cursor: pointer; color: inherit; }
+  a { color: #2B5C9E; }
+  .jua { font-family: 'Jua', sans-serif; font-weight: 400; }
+  .app { position: relative; max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--bg); display: flex; flex-direction: column; overflow-x: hidden; padding-bottom: 104px; }
+  .app.selecting { padding-bottom: 170px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* 머리 */
+  .keys { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 144; flex-shrink: 0; }
+  .hd { padding: 6px 18px 0; display: flex; align-items: center; gap: 10px; }
+  .hd .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .hd .sub { font-size: 12px; color: var(--muted); }
+  .hd h1 { margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.1; }
+  .hd img { width: 76px; height: 76px; object-fit: contain; flex-shrink: 0; }
+
+  .searchbox { position: relative; margin: 10px 18px 0; }
+  .searchbox input { width: 100%; min-height: 46px; border-radius: 14px; border: 2px solid var(--line); background: #fff; padding: 0 46px 0 42px; font-size: 16px; font-family: inherit; color: var(--ink); -webkit-appearance: none; appearance: none; }
+  .searchbox input:focus { outline: none; border-color: var(--ink); }
+  .searchbox input::-webkit-search-cancel-button { display: none; }
+  .searchbox .sicon2 { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); display: flex; pointer-events: none; }
+  .searchbox .qclear { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: none; background: none; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+  .searchbox .qclear[hidden] { display: none; }
+
+  .views { margin: 10px 18px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .view { min-height: 42px; border-radius: 12px; border: 2px dashed var(--dash); background: #fff; font-size: 14px; color: var(--muted); }
+  .view.on { border: 2px solid var(--ink); background: var(--ink); color: #fff; }
+
+  .kinds { margin: 10px 18px 0; display: flex; gap: 6px; }
+  .kind { flex: 1; min-height: 42px; border-radius: 21px; background: #fff; font-size: 14px; border: 2px solid var(--line); }
+  .kind.k-all.on { background: var(--ink); border-color: var(--ink); color: #fff; font-family: 'Jua', sans-serif; font-size: 15px; }
+  .kind.k-A { border-color: var(--a-line); color: var(--a-ink); }
+  .kind.k-B { border-color: var(--b-line); color: var(--b-ink); }
+  .kind.k-A.on { background: var(--a-ink); border-color: var(--a-ink); color: #fff; font-family: 'Jua', sans-serif; font-size: 15px; }
+  .kind.k-B.on { background: var(--b-ink); border-color: var(--b-ink); color: #fff; font-family: 'Jua', sans-serif; font-size: 15px; }
+
+  .actions { margin: 10px 18px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .abtn { min-height: 38px; padding: 0 12px; border-radius: 19px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-size: 13px; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+  .abtn.main { background: var(--ink); color: #fff; }
+  .abtn.on { background: var(--yellow); border-color: var(--yellow); font-weight: 700; }
+  .abtn:disabled { opacity: .4; }
+  .tip { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .seltip { margin: 8px 18px 0; }
+
+  /* 책장 */
+  .shelf { padding: 16px 0 0; }
+  .shead { padding: 0 18px 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .shead h2 { margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+  .shead .badge { min-width: 30px; height: 30px; padding: 0 8px; border-radius: 15px; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
+  .shead .count { font-family: 'Gowun Dodum', sans-serif; font-size: 12px; color: var(--muted); }
+  .shead .sbtn2 { flex-shrink: 0; min-height: 36px; padding: 0 12px; border-radius: 18px; border: none; background: var(--ink); color: #fff; font-size: 12px; display: inline-flex; align-items: center; gap: 4px; }
+  .shead .sbtn2:disabled { opacity: .35; }
+  .row { display: flex; gap: 12px; overflow-x: auto; padding: 8px 18px 6px; scroll-padding: 18px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    background: linear-gradient(var(--wood), var(--wood)) left 132px / 100% 12px no-repeat, linear-gradient(var(--wood-dark), var(--wood-dark)) left 144px / 100% 4px no-repeat; background-attachment: local, local; }
+  .row::-webkit-scrollbar { display: none; }
+  .bk { flex-shrink: 0; width: 100px; border: none; background: none; padding: 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0; color: var(--ink); }
+  .bk .cv { position: relative; width: 100px; height: 124px; display: flex; align-items: flex-end; justify-content: center; }
+  .bk .cv img { display: block; max-width: 100px; max-height: 124px; width: auto; height: auto; border-radius: 4px; box-shadow: 2px 3px 0 rgba(58,46,34,.22); background: #fff; }
+  .ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; border-radius: 4px; box-shadow: 2px 3px 0 rgba(58,46,34,.22); text-align: center; overflow: hidden; }
+  .bk .ph { width: 92px; height: 112px; }
+  .ph b { font-family: 'Jua', sans-serif; font-weight: 400; font-size: 24px; line-height: 1; }
+  .ph small { font-size: 11px; line-height: 1.3; word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .bk .no { position: absolute; left: 2px; top: 4px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: rgba(255,255,255,.95); font-family: 'Jua', sans-serif; font-size: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+  .bk .dots { position: absolute; right: 4px; bottom: 6px; display: flex; gap: 3px; }
+  .bk .dots i { width: 11px; height: 11px; border-radius: 6px; border: 2px solid #fff; display: block; }
+  .dots i.A { background: var(--a-dot); } .dots i.B { background: var(--b-dot); }
+  .bk .ord { position: absolute; right: -2px; top: -4px; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 14px; background: var(--yellow); border: 2px solid var(--ink); font-family: 'Jua', sans-serif; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .bk.picked .cv img, .bk.picked .ph { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .bk.now .cv img, .bk.now .ph { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .bk.noaudio .cv { opacity: .55; }
+  .bk .bt { margin-top: 22px; font-size: 12px; line-height: 1.3; word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 31px; }
+
+  .empty { margin: 0 18px; padding: 18px 16px 20px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.6; background: #fff; border-radius: 16px; border: 2px dashed var(--line); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .empty img { width: 92px; height: 92px; object-fit: contain; }
+
+  .card { margin: 14px 18px 0; padding: 14px 16px; border-radius: 18px; background: var(--card); border: 2px solid var(--yellow); display: flex; flex-direction: column; gap: 10px; }
+  .card h2 { margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 19px; }
+  .card p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .card .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  textarea.paste { width: 100%; min-height: 150px; border-radius: 12px; border: 2px solid var(--dash); padding: 10px; font-size: 12px; font-family: ui-monospace, Menlo, monospace; line-height: 1.5; background: #FFFDF8; color: var(--ink); resize: vertical; }
+  textarea.paste:focus { outline: none; border-color: var(--ink); }
+  .bigbtn2 { min-height: 52px; border-radius: 16px; border: none; background: var(--yellow); font-family: 'Jua', sans-serif; font-size: 17px; color: var(--ink); width: 100%; }
+  .linkbtn { border: none; background: none; color: var(--muted); text-decoration: underline; font-size: 13px; min-height: 40px; }
+  .msg { min-height: 20px; text-align: center; font-size: 13px; color: #B3361F; }
+  .msg.ok { color: var(--mint-ink); }
+
+  /* 내 목록 */
+  .sec { padding: 16px 18px 0; }
+  .sec h2 { margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 19px; }
+  .rowh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+  .count { font-size: 13px; color: var(--muted); font-family: 'Gowun Dodum', sans-serif; }
+  .lists { display: flex; flex-direction: column; gap: 10px; }
+  .lcard { background: #fff; border-radius: 16px; border: 2px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .lcard .top { display: flex; align-items: center; gap: 10px; }
+  .lcard .thumbs { display: flex; flex-shrink: 0; }
+  .lcard .thumbs > * { margin-right: -10px; }
+  .lcard .name { flex: 1; min-width: 0; font-family: 'Jua', sans-serif; font-size: 18px; word-break: keep-all; padding-left: 12px; }
+  .lcard .btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .lcard .btns .abtn { justify-content: center; }
+  .newlist { width: 100%; min-height: 50px; border-radius: 16px; border: 2px dashed var(--dash); background: #fff; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .tlist { display: flex; flex-direction: column; gap: 8px; }
+  .trow { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(58,46,34,.12); width: 100%; border: 2px solid transparent; text-align: left; font-size: inherit; }
+  .trow.now { border-color: var(--yellow); }
+  .trow .tt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; border: none; background: none; text-align: left; padding: 0; font-size: inherit; }
+  .trow .tt b { font-family: 'Jua', sans-serif; font-weight: 400; font-size: 16px; word-break: keep-all; }
+  .trow .tt span { font-size: 12px; color: var(--muted); }
+  .th { width: 44px; height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .th img { max-width: 44px; max-height: 52px; border-radius: 3px; box-shadow: 1px 2px 0 rgba(58,46,34,.18); background: #fff; }
+  .th .ph { width: 40px; height: 48px; padding: 2px; }
+  .th .ph b { font-size: 16px; } .th .ph small { display: none; }
+  .rmbtn { flex-shrink: 0; min-height: 36px; padding: 0 10px; border-radius: 12px; border: 2px dashed var(--dash); background: #fff; font-size: 12px; color: var(--muted); display: flex; align-items: center; }
+
+  /* 아래 막대 */
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; justify-content: center; pointer-events: none; }
+  .dock .in { pointer-events: auto; width: 100%; max-width: 480px; background: var(--ink); color: #fff; border-radius: 22px 22px 0 0; padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; box-shadow: 0 -4px 16px rgba(58,46,34,.3); }
+  .dock .info { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .dock .info b { font-family: 'Jua', sans-serif; font-weight: 400; font-size: 18px; color: var(--yellow); }
+  .dock .info button { border: none; background: none; color: #E6D9C6; text-decoration: underline; font-size: 13px; min-height: 36px; }
+  .dock .btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .dock .sb { min-height: 46px; border-radius: 14px; border: none; background: rgba(255,255,255,.14); color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .dock .sb.go { background: var(--yellow); color: var(--ink); font-family: 'Jua', sans-serif; font-size: 16px; }
+  .dock .sb:disabled { opacity: .4; }
+  .mini { display: flex; align-items: center; gap: 10px; }
+  .mini .mth { width: 42px; height: 50px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .mini .mth img { max-width: 42px; max-height: 50px; border-radius: 3px; }
+  .mini .mth .ph { width: 38px; height: 46px; padding: 2px; box-shadow: none; } .mini .mth .ph b { font-size: 15px; } .mini .mth .ph small { display: none; }
+  .mini .open { flex: 1; min-width: 0; border: none; background: none; color: #fff; text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 0; min-height: 44px; justify-content: center; }
+  .mini .open b { font-family: 'Jua', sans-serif; font-weight: 400; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini .open span { font-size: 12px; color: #E6D9C6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini .pp { width: 52px; height: 52px; border-radius: 26px; border: none; background: var(--yellow); color: var(--ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .mini .nx { width: 44px; height: 44px; border-radius: 22px; border: none; background: rgba(255,255,255,.14); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .minibar { height: 4px; border-radius: 2px; background: rgba(255,255,255,.2); overflow: hidden; }
+  .minibar i { display: block; height: 100%; width: 0; background: var(--yellow); }
+
+  /* 창 */
+  .layer { position: fixed; inset: 0; z-index: 60; background: rgba(58,46,34,.55); display: flex; align-items: flex-end; justify-content: center; }
+  .sheet { width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; background: var(--card); border-radius: 26px 26px 0 0; padding: 18px 18px calc(22px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
+  .sheet h2 { margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 22px; text-align: center; }
+  .sheet p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); text-align: center; }
+  .sheetchar { width: 100px; height: 100px; object-fit: contain; align-self: center; }
+  .bsh { display: flex; align-items: center; gap: 14px; }
+  .bsh .bcv { width: 96px; height: 116px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .bsh .bcv img { max-width: 96px; max-height: 116px; border-radius: 4px; box-shadow: 2px 3px 0 rgba(58,46,34,.2); background: #fff; }
+  .bsh .bcv .ph { width: 90px; height: 110px; }
+  .bsh .bi { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .bsh .bi .where { font-size: 12px; color: var(--muted); }
+  .bsh .bi b { font-family: 'Jua', sans-serif; font-weight: 400; font-size: 21px; line-height: 1.25; word-break: keep-all; }
+  .songs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  .songs li::before { content: '♪ '; color: var(--b-dot); }
+  .kbtns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .kb { min-height: 54px; border-radius: 14px; border: none; font-family: 'Jua', sans-serif; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .kb.A { background: var(--a-bg); color: var(--a-ink); } .kb.B { background: var(--b-bg); color: var(--b-ink); } .kb.AB { background: var(--yellow); color: var(--ink); }
+  .kb:disabled { opacity: .35; }
+  .sheetbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sbtn { min-height: 48px; border-radius: 14px; border: 2px solid var(--line); background: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: var(--ink); }
+  .sbtn.go { background: var(--yellow); border-color: var(--yellow); font-family: 'Jua', sans-serif; font-size: 17px; }
+  .sbtn.danger { background: var(--b-bg); border-color: var(--b-line); color: var(--b-ink); }
+  .sclose { border: none; background: none; color: var(--muted); font-size: 14px; min-height: 40px; }
+  .pickrow { display: flex; flex-direction: column; gap: 8px; }
+  .pickopt { width: 100%; min-height: 52px; border-radius: 14px; border: 2px solid var(--line); background: #fff; padding: 0 14px; display: flex; align-items: center; gap: 10px; font-size: 15px; text-align: left; }
+  .pickopt .nm { flex: 1; min-width: 0; font-family: 'Jua', sans-serif; font-size: 16px; }
+  .pickopt .st { font-size: 12px; color: var(--muted); }
+  .pickopt.in { border-color: var(--mint); background: var(--mint-soft); }
+  .namebox { display: flex; gap: 8px; }
+  .namebox input { flex: 1; min-width: 0; min-height: 50px; border-radius: 14px; border: 2px solid var(--dash); padding: 0 14px; font-size: 16px; font-family: inherit; background: #fff; color: var(--ink); }
+  .namebox input:focus { outline: none; border-color: var(--ink); }
+  .namebox button { flex-shrink: 0; min-height: 50px; padding: 0 16px; border-radius: 14px; border: none; background: var(--ink); color: #fff; font-size: 15px; }
+  .quiz { font-family: 'Jua', sans-serif; font-size: 44px; text-align: center; }
+  .answer { display: flex; justify-content: center; gap: 8px; }
+  .answer span { width: 56px; height: 64px; border-radius: 14px; border: 2px solid var(--line); background: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Jua', sans-serif; font-size: 30px; }
+  .answer.bad span { border-color: #D9483A; }
+  .pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .key { min-height: 54px; border-radius: 14px; border: none; background: #F1EADF; font-family: 'Jua', sans-serif; font-size: 24px; }
+  .key.blank { visibility: hidden; }
+
+  /* 듣는 화면 */
+  .ptop { padding: 12px 10px 0; display: flex; align-items: center; gap: 2px; }
+  .iconbtn { width: 44px; height: 44px; flex-shrink: 0; border: none; background: none; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 12px; }
+  .lockbtn { width: auto; padding: 0 10px; gap: 4px; font-size: 13px; background: var(--a-bg); color: var(--a-ink); }
+  .ptitle { flex: 1; margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 19px; line-height: 1.25; word-break: keep-all; }
+  .bigcv { margin: 14px 20px 0; position: relative; display: flex; justify-content: center; align-items: center; min-height: 220px; }
+  .bigcv img.c { display: block; max-width: 100%; max-height: 300px; border-radius: 8px; box-shadow: 4px 6px 0 rgba(58,46,34,.16); background: #fff; }
+  .bigcv .ph { width: 240px; height: 260px; border-radius: 18px; }
+  .bigcv .ph b { font-size: 54px; } .bigcv .ph small { font-size: 16px; }
+  .bigcv .pal { position: absolute; right: -6px; bottom: -18px; width: 88px; height: 88px; object-fit: contain; }
+  .pinfo { padding: 22px 20px 0; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .badge2 { font-size: 12px; font-weight: 700; border-radius: 10px; padding: 3px 10px; }
+  .badge2.A { background: var(--a-bg); color: var(--a-ink); } .badge2.B { background: var(--b-bg); color: var(--b-ink); }
+  .pinfo h2 { margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 25px; line-height: 1.25; word-break: keep-all; }
+  .pinfo .sub2 { font-size: 13px; color: var(--muted); }
+  .pinfo .songs { align-items: center; }
+  .seek { padding: 10px 20px 0; display: flex; flex-direction: column; gap: 2px; }
+  .seek input[type=range] { width: 100%; accent-color: var(--ink); height: 28px; margin: 0; }
+  .seek .times { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .ctrls { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 6px 20px 0; }
+  .cbtn { width: 52px; height: 52px; border-radius: 26px; background: #fff; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; padding: 0; flex-shrink: 0; }
+  .cbtn.main { width: 76px; height: 76px; border-radius: 38px; background: var(--yellow); border: none; }
+  .err { margin: 12px 20px 0; padding: 12px; border-radius: 14px; background: var(--b-bg); color: var(--b-ink); font-size: 13px; line-height: 1.6; text-align: center; }
+  .toggles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .tg { min-height: 46px; border-radius: 14px; border: 2px dashed var(--dash); background: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .tg.on { border: 2px solid var(--mint); background: var(--mint-soft); color: var(--mint-ink); font-weight: 700; }
+  .sleep { margin-top: 14px; }
+  .sleep .lbl { font-size: 13px; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .sleep .opts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .sleep .opts button { min-height: 40px; border-radius: 12px; border: 2px dashed var(--dash); background: #fff; font-size: 12px; padding: 0 2px; }
+  .sleep .opts button.on { border: 2px solid var(--ink); background: var(--ink); color: #fff; }
+
+  .kidbar { display: none; }
+  body.kid .nk { display: none !important; }
+  body.kid .kidbar { display: flex; margin: 12px 16px 0; padding: 10px 10px 10px 12px; border-radius: 16px; background: var(--a-bg); align-items: center; gap: 10px; }
+  .kidbar img { width: 44px; height: 44px; object-fit: contain; }
+  .kidbar .txt { flex: 1; font-size: 14px; font-weight: 700; color: var(--a-ink); line-height: 1.4; }
+  .kidbar button { min-height: 44px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--a-line); background: #fff; font-size: 13px; color: var(--a-ink); }
+
+  .page { padding: 4px 18px 0; line-height: 1.7; font-size: 15px; }
+  .page h2 { margin: 22px 0 8px; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 20px; }
+  .page p, .page ul, .page ol { margin: 0 0 10px; }
+  .page ul, .page ol { padding-left: 22px; }
+  .page .box { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+  .page .box.hi { border-color: var(--yellow); }
+  .page .box .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .ft { margin-top: auto; padding: 28px 18px 22px; font-size: 11px; line-height: 1.7; color: var(--muted); }
+  .ft p { margin: 0 0 6px; }
+  .ft .links { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .ft a { color: var(--muted); }
+
+  .toast { position: fixed; left: 50%; bottom: calc(120px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 80; max-width: 90%; padding: 12px 18px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 14px; line-height: 1.5; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .toast[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div id="dock"></div>
+<div id="layer"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<input type="file" id="packfile" accept=".zip,application/zip,application/x-zip-compressed,image/*" multiple hidden>
+<input type="file" id="onefile" accept="image/*" hidden>
+
+<script>
+/* =========================================================
+   우리 집 책 음원 — 개인용
+   책 목록·음원 주소·표지는 코드에 없고, 이 폰에 넣은 것만 써요.
+   ========================================================= */
+const STORE_KEY = 'bookaudio-v2';
+const SHELVES = [
+  { id: '도', name: '첫 걸음', color: '#E0A020', soft: '#FFE7A8', ink: '#5A3D00' },
+  { id: '레', name: '두 걸음', color: '#D8604E', soft: '#FFD9D1', ink: '#5A1A0E' },
+  { id: '미', name: '세 걸음', color: '#3A8FA4', soft: '#CDEAF0', ink: '#0E3B47' },
+  { id: '리틀', name: '리틀 도레미곰', color: '#8E6CC9', soft: '#E6DBF7', ink: '#3B2470' }
+];
+const SHELF_IDS = SHELVES.map(s => s.id);
+const KIND_NAME = { A: '구연동화', B: '뮤지컬동화' };
+const KIND_CHAR = { A: 'bunny', B: 'raccoon' };
+const MAX_LISTS = 8;
+const LIST_NAME_MAX = 12;
+const CHARS = { bear: '곰', bunny: '토끼', raccoon: '너구리', chick: '병아리' };
+
+const ICON = {
+  back: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+  play: '<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+  playSm: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+  prev: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>',
+  next: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>',
+  back10: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>',
+  fwd10: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>',
+  repeat: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
+  shuffle: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>',
+  plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  select: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg>',
+  search: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  close: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  lock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  unlock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.2"/></svg>',
+  photo: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>',
+  erase: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9l-6 6M11 9l6 6"/></svg>'
+};
+const KEYS_IMG = '<img class="keys" src="header-keys.png" alt="" aria-hidden="true">';
+
+/* ---------- 도우미 ---------- */
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function fmt(sec) { sec = Math.max(0, Math.floor(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+function normText(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+function shuffled(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function charImg(key, cls) { return `<img class="${cls}" src="${key}.png" alt="${esc(CHARS[key] || '')} 친구">`; }
+function deviceKind() { const ua = navigator.userAgent || ''; if (/KAKAOTALK/i.test(ua)) return 'kakao'; if (/iPhone|iPad|iPod/i.test(ua)) return 'ios'; if (/Android/i.test(ua)) return 'android'; return 'other'; }
+function shelfOf(id) { return SHELVES.find(s => s.id === id) || SHELVES[0]; }
+function shelfLabel(id) { return id === '리틀' ? '리틀' : id + ' 단계'; }
+let toastTimer = 0;
+function toast(text) { const el = document.getElementById('toast'); el.textContent = text; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 3200); }
+
+/* ---------- 목록 글 읽기 ----------
+   기본1=주소   (파일 앞에 "1:"을 붙이면 이 주소 뒤에 이어져요)
+   칸|번호|제목|구연동화 파일|뮤지컬동화 파일|곡 제목 / 곡 제목      */
+function parseLibrary(text) {
+  const lib = { bases: {}, books: [] };
+  const seen = new Set();
+  String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/).forEach(raw => {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) return;
+    const m = line.match(/^기본(\d)\s*=\s*(https?:\/\/\S+)$/);
+    if (m) { lib.bases[m[1]] = m[2]; return; }
+    const p = line.split('|').map(s => s.trim());
+    if (p.length < 5) return;
+    const shelf = SHELF_IDS.includes(p[0]) ? p[0] : '';
+    const no = parseInt(p[1], 10);
+    if (!shelf || !Number.isFinite(no) || no < 1 || no > 99 || !p[2]) return;
+    const key = (shelf === '리틀' ? 'L' : 'D') + no;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const files = {};
+    if (p[3]) files.A = p[3];
+    if (p[4]) files.B = p[4];
+    const songs = (p.slice(5).join('|') || '').split(' / ').map(s => s.trim()).filter(Boolean);
+    lib.books.push({ shelf, no, title: p[2], key, files, songs });
+  });
+  if (!lib.books.length) return { error: '책 목록 줄을 찾지 못했어요. 받은 목록 글을 그대로 붙여넣어 주세요.' };
+  const bad = lib.books.find(b => Object.values(b.files).some(f => { const mm = f.match(/^(\d):/); return mm ? !lib.bases[mm[1]] : !/^https?:\/\//.test(f); }));
+  if (bad) return { error: '"기본1=", "기본2=" 줄이 없거나 잘못됐어요.' };
+  lib.books.sort((a, b) => SHELF_IDS.indexOf(a.shelf) - SHELF_IDS.indexOf(b.shelf) || a.no - b.no);
+  return lib;
+}
+
+/* ---------- 저장 (이 폰에만) ---------- */
+function loadSaved() { try { const v = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      libText: state.libText, kind: state.kind, view: state.view, lists: state.lists, queue: state.queue,
+      repeat: state.repeat, kid: state.kid, coverTipClosed: state.coverTipClosed, pos: state.pos
+    }));
+  } catch (e) {}
+}
+const saved = loadSaved();
+const state = {
+  libText: typeof saved.libText === 'string' ? saved.libText : '',
+  lib: null, tracks: [], byId: {}, books: {},
+  kind: ['all', 'A', 'B'].includes(saved.kind) ? saved.kind : 'all',
+  view: saved.view === 'lists' ? 'lists' : 'books',
+  lists: Array.isArray(saved.lists) ? saved.lists.filter(l => l && typeof l.id === 'string' && typeof l.name === 'string' && Array.isArray(l.ids)).slice(0, MAX_LISTS) : [],
+  queue: saved.queue && Array.isArray(saved.queue.ids) && saved.queue.ids.length ? saved.queue : null,
+  repeat: ['off', 'one', 'all'].includes(saved.repeat) ? saved.repeat : 'off',
+  kid: saved.kid === true,
+  coverTipClosed: saved.coverTipClosed === true,
+  pos: saved.pos && typeof saved.pos === 'object' ? saved.pos : null,
+  q: '', selecting: false, picks: [], pending: null, quiz: null, coverFor: '', showPaste: false,
+  sleep: null, sleepUntil: 0, error: ''
+};
+
+function fileUrl(f) { const m = f.match(/^(\d):(.+)$/); return m ? state.lib.bases[m[1]] + m[2] : f; }
+function buildTracks() {
+  state.tracks = []; state.byId = {}; state.books = {};
+  if (!state.lib) return;
+  state.lib.books.forEach(b => {
+    state.books[b.key] = b;
+    ['A', 'B'].forEach(k => {
+      if (!b.files[k]) return;
+      const t = { id: b.key + '-' + k, key: b.key, shelf: b.shelf, no: b.no, title: b.title, kind: k, url: fileUrl(b.files[k]), songs: b.songs };
+      state.tracks.push(t); state.byId[t.id] = t;
+    });
+  });
+}
+function setLibrary(text) {
+  const lib = parseLibrary(text);
+  if (lib.error) return lib.error;
+  state.libText = String(text).trim();
+  state.lib = lib;
+  buildTracks();
+  state.lists.forEach(l => { l.ids = l.ids.filter(id => state.byId[id]); });
+  if (state.queue) {
+    state.queue.ids = state.queue.ids.filter(id => state.byId[id]);
+    state.queue.base = (state.queue.base || []).filter(id => state.byId[id]);
+    if (!state.queue.ids.length) state.queue = null; else state.queue.idx = Math.min(state.queue.idx || 0, state.queue.ids.length - 1);
+  }
+  save();
+  return '';
+}
+if (state.libText) { if (setLibrary(state.libText)) state.lib = null; }
+
+function trackOf(id) { return state.byId[id] || null; }
+function bookOf(key) { return state.books[key] || null; }
+function listOf(id) { return state.lists.find(l => l.id === id) || null; }
+function kindOk(k) { return state.kind === 'all' || state.kind === k; }
+function bookKinds(b) { return ['A', 'B'].filter(k => b.files[k]); }
+function bookTrackIds(b, onlyKind) { return bookKinds(b).filter(k => onlyKind ? kindOk(k) : true).map(k => b.key + '-' + k); }
+
+/* ---------- 보이는 책 ---------- */
+function bookMatches(b, q) {
+  if (!q) return true;
+  const raw = state.q.trim();
+  return normText(b.title).includes(q) || String(b.no) === raw || b.songs.some(s => normText(s).includes(q));
+}
+function shelfBooks(shelfId) { const q = normText(state.q); return state.lib.books.filter(b => b.shelf === shelfId && bookMatches(b, q)); }
+function idsOfBooks(books) { const out = []; books.forEach(b => out.push(...bookTrackIds(b, true))); return out; }
+function allVisibleIds() { return idsOfBooks(SHELVES.flatMap(s => shelfBooks(s.id))); }
+function kindText() { return state.kind === 'all' ? '전체' : KIND_NAME[state.kind]; }
+
+/* =========================================================
+   표지 (이 폰의 IndexedDB에만 저장)
+   ========================================================= */
+const covers = {};
+let coverDB = null;
+function openDB() {
+  if (coverDB) return Promise.resolve(coverDB);
+  return new Promise((res, rej) => {
+    try {
+      const r = indexedDB.open('bookaudio-covers', 1);
+      r.onupgradeneeded = () => { r.result.createObjectStore('c'); };
+      r.onsuccess = () => { coverDB = r.result; res(coverDB); };
+      r.onerror = () => rej(r.error);
+    } catch (e) { rej(e); }
+  });
+}
+function setCoverUrl(key, blob) { if (covers[key]) { try { URL.revokeObjectURL(covers[key]); } catch (e) {} } covers[key] = URL.createObjectURL(blob); }
+async function coverPutMany(items) {
+  const db = await openDB();
+  await new Promise((res, rej) => {
+    const tx = db.transaction('c', 'readwrite');
+    const st = tx.objectStore('c');
+    items.forEach(it => st.put(it.blob, it.key));
+    tx.oncomplete = res; tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+  });
+  items.forEach(it => setCoverUrl(it.key, it.blob));
+}
+async function coverLoadAll() {
+  try {
+    const db = await openDB();
+    await new Promise((res) => {
+      const tx = db.transaction('c', 'readonly');
+      const st = tx.objectStore('c');
+      const req = st.openCursor();
+      req.onsuccess = () => { const c = req.result; if (c) { if (c.value instanceof Blob) setCoverUrl(String(c.key), c.value); c.continue(); } else res(); };
+      req.onerror = () => res();
+    });
+  } catch (e) {}
+}
+async function coverClear() {
+  try {
+    const db = await openDB();
+    await new Promise(res => { const tx = db.transaction('c', 'readwrite'); tx.objectStore('c').clear(); tx.oncomplete = res; tx.onerror = res; });
+  } catch (e) {}
+  Object.keys(covers).forEach(k => { try { URL.revokeObjectURL(covers[k]); } catch (e) {} delete covers[k]; });
+}
+function coverCount() { return state.lib ? state.lib.books.filter(b => covers[b.key]).length : Object.keys(covers).length; }
+
+function coverHTML(b, cls) {
+  if (!b) return '';
+  const u = covers[b.key];
+  if (u) return `<img class="${cls || ''}" src="${u}" alt="">`;
+  const s = shelfOf(b.shelf);
+  return `<span class="ph ${cls || ''}" style="background:${s.soft};color:${s.ink}"><b>${b.no}</b><small>${esc(b.title)}</small></span>`;
+}
+
+/* 묶음 파일(zip) 읽기 — 압축 안 한 zip과 일반 zip 둘 다 */
+async function readZip(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let eocd = -1;
+  for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 65557); i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
+  if (eocd < 0) throw new Error('zip');
+  const count = dv.getUint16(eocd + 10, true);
+  let p = dv.getUint32(eocd + 16, true);
+  const dec = new TextDecoder('utf-8');
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+    const nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+    const loff = dv.getUint32(p + 42, true);
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nlen));
+    p += 46 + nlen + xlen + clen;
+    const start = loff + 30 + dv.getUint16(loff + 26, true) + dv.getUint16(loff + 28, true);
+    let data = u8.slice(start, start + csize);
+    if (method === 8) {
+      if (typeof DecompressionStream === 'undefined') continue;
+      data = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    } else if (method !== 0) continue;
+    out.push({ name, data });
+  }
+  return out;
+}
+function keyFromName(name) {
+  const base = String(name).split('/').pop();
+  if (!base || base.startsWith('.') || name.includes('__MACOSX')) return null;
+  const m = base.match(/^([DL])(\d{1,2})\.(jpe?g|png|webp)$/i);
+  return m ? m[1].toUpperCase() + parseInt(m[2], 10) : null;
+}
+function mimeOf(name) { return /\.png$/i.test(name) ? 'image/png' : /\.webp$/i.test(name) ? 'image/webp' : 'image/jpeg'; }
+function shrinkImage(file, max) {
+  return new Promise((res) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const r = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * r); c.height = Math.round(img.naturalHeight * r);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => res(b || file), 'image/jpeg', 0.85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); res(null); };
+    img.src = url;
+  });
+}
+async function importPack(files) {
+  let libText = '', items = [];
+  for (const f of files) {
+    if (/\.zip$/i.test(f.name) || /zip/.test(f.type)) {
+      let entries = [];
+      try { entries = await readZip(await f.arrayBuffer()); } catch (e) { toast('묶음 파일을 열지 못했어요. 받은 파일을 그대로 골라주세요.'); return; }
+      entries.forEach(e => {
+        const base = e.name.split('/').pop();
+        if (/^library\.txt$/i.test(base)) libText = new TextDecoder('utf-8').decode(e.data);
+        const k = keyFromName(e.name);
+        if (k) items.push({ key: k, blob: new Blob([e.data], { type: mimeOf(e.name) }) });
+      });
+    } else if (/^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name)) {
+      const k = keyFromName(f.name);
+      if (k) { const b = await shrinkImage(f, 600); if (b) items.push({ key: k, blob: b }); }
+    }
+  }
+  let libMsg = '';
+  if (libText) {
+    const err = setLibrary(libText);
+    libMsg = err ? '목록을 읽지 못했어요. ' : '책 ' + state.lib.books.length + '권 목록을 넣었어요. ';
+  }
+  if (items.length) {
+    try { await coverPutMany(items); } catch (e) { toast(libMsg + '표지를 저장하지 못했어요. 저장 공간을 확인해 주세요.'); route(); return; }
+  }
+  if (!libText && !items.length) { toast('넣을 표지를 찾지 못했어요. 받은 묶음 파일(zip)을 골라주세요.'); return; }
+  if (items.length) { state.coverTipClosed = true; save(); }
+  toast(libMsg + (items.length ? '표지 ' + items.length + '장을 넣었어요.' : ''));
+  route();
+}
+async function importOne(file, key) {
+  const b = await shrinkImage(file, 600);
+  if (!b) { toast('사진을 읽지 못했어요. 다른 사진으로 해볼까요?'); return; }
+  try { await coverPutMany([{ key, blob: b }]); } catch (e) { toast('표지를 저장하지 못했어요.'); return; }
+  toast('표지를 바꿨어요.');
+  closeLayer(); route();
+}
+document.getElementById('packfile').addEventListener('change', e => { const fs = Array.from(e.target.files || []); e.target.value = ''; if (fs.length) importPack(fs); });
+document.getElementById('onefile').addEventListener('change', e => { const f = (e.target.files || [])[0]; e.target.value = ''; const k = state.coverFor; state.coverFor = ''; if (f && k) importOne(f, k); });
+
+/* =========================================================
+   소리 (화면을 꺼도 계속 나와요)
+   ========================================================= */
+const audio = new Audio();
+audio.preload = 'metadata';
+let loadedId = '';
+function currentId() { const q = state.queue; return q && q.ids[q.idx] ? q.ids[q.idx] : null; }
+
+function loadCurrent(autoplay, startAt) {
+  const t = trackOf(currentId());
+  if (!t) return;
+  state.error = '';
+  if (loadedId !== t.id) {
+    loadedId = t.id;
+    audio.src = t.url;
+    if (startAt) {
+      const seek = () => { try { audio.currentTime = startAt; } catch (e) {} audio.removeEventListener('loadedmetadata', seek); };
+      audio.addEventListener('loadedmetadata', seek);
+    }
+  }
+  if (autoplay) { const p = audio.play(); if (p && p.catch) p.catch(() => {}); }
+  setMediaSession(t);
+  updateNow();
+}
+function startQueue(ids, startId, label, shuffle) {
+  ids = ids.filter(id => trackOf(id));
+  if (!ids.length) return;
+  const base = ids.slice();
+  let order = base.slice();
+  let start = startId && base.includes(startId) ? startId : base[0];
+  if (shuffle) {
+    if (startId) order = [start].concat(shuffled(base.filter(x => x !== start)));
+    else { order = shuffled(base); start = order[0]; }
+  }
+  state.queue = { ids: order, base, idx: order.indexOf(start), label: label || '', shuffle: !!shuffle };
+  state.pos = null; state.selecting = false; state.picks = [];
+  save();
+  closeLayer();
+  loadedId = '';
+  loadCurrent(true);   // 누른 순간 바로 재생 (아이폰은 이렇게 해야 소리가 나요)
+  if (location.hash !== '#play') location.hash = 'play'; else route();
+}
+function goTo(idx, autoplay) {
+  const q = state.queue;
+  if (!q || idx < 0 || idx >= q.ids.length) return;
+  q.idx = idx; state.pos = null; save();
+  loadCurrent(autoplay);
+}
+function nextTrack(auto) {
+  const q = state.queue; if (!q) return;
+  if (q.idx < q.ids.length - 1) goTo(q.idx + 1, true);
+  else if (state.repeat === 'all' || !auto) goTo(0, true);
+}
+function prevTrack() {
+  const q = state.queue; if (!q) return;
+  if (audio.currentTime > 3) { audio.currentTime = 0; return; }
+  if (q.idx > 0) goTo(q.idx - 1, true);
+  else if (state.repeat === 'all') goTo(q.ids.length - 1, true);
+  else audio.currentTime = 0;
+}
+function setShuffle(on) {
+  const q = state.queue; if (!q) return;
+  const cur = currentId();
+  q.ids = on ? [cur].concat(shuffled(q.base.filter(x => x !== cur))) : q.base.slice();
+  q.idx = Math.max(0, q.ids.indexOf(cur)); q.shuffle = on; save(); updateNow();
+}
+function togglePlay() {
+  if (!currentId()) return;
+  if (!loadedId) { loadCurrent(true, state.pos && state.pos.id === currentId() ? state.pos.t : 0); return; }
+  if (audio.paused) { const p = audio.play(); if (p && p.catch) p.catch(() => {}); } else audio.pause();
+}
+audio.addEventListener('ended', () => {
+  if (state.sleep === 'end') { setSleep(null); updateNow(); return; }
+  if (state.repeat === 'one') { audio.currentTime = 0; audio.play().catch(() => {}); return; }
+  nextTrack(true);
+});
+audio.addEventListener('play', updatePlayUI);
+audio.addEventListener('pause', () => { updatePlayUI(); if (currentId()) { state.pos = { id: currentId(), t: audio.currentTime }; save(); } });
+audio.addEventListener('timeupdate', updateProgress);
+audio.addEventListener('loadedmetadata', updateProgress);
+audio.addEventListener('error', () => {
+  if (!audio.src || !loadedId) return;
+  state.error = loadedId;
+  updateNow();
+  const q = state.queue;
+  if (state.kid && q && q.idx < q.ids.length - 1) setTimeout(() => { if (state.error === loadedId) nextTrack(true); }, 2500);
+});
+
+/* 잠금화면·이어폰 버튼 */
+function setMediaSession(t) {
+  if (!('mediaSession' in navigator) || !t) return;
+  try {
+    const art = covers[t.key] ? [{ src: covers[t.key], sizes: '512x512', type: 'image/jpeg' }] : [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }];
+    navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: shelfLabel(t.shelf) + ' ' + t.no + '권 · ' + KIND_NAME[t.kind], album: '우리 집 책 음원', artwork: art });
+    const ms = navigator.mediaSession;
+    ms.setActionHandler('play', () => togglePlay());
+    ms.setActionHandler('pause', () => audio.pause());
+    ms.setActionHandler('previoustrack', () => prevTrack());
+    ms.setActionHandler('nexttrack', () => nextTrack(false));
+    try { ms.setActionHandler('seekbackward', () => { audio.currentTime = Math.max(0, audio.currentTime - 10); }); } catch (e) {}
+    try { ms.setActionHandler('seekforward', () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); }); } catch (e) {}
+  } catch (e) {}
+}
+
+/* 잠자기 타이머 */
+function setSleep(mode) {
+  state.sleep = mode;
+  state.sleepUntil = mode && mode !== 'end' ? Date.now() + Number(mode) * 60000 : 0;
+  updateNow();
+}
+setInterval(() => {
+  if (state.sleepUntil && Date.now() >= state.sleepUntil) { audio.pause(); setSleep(null); }
+  else if (state.sleepUntil) { const el = document.querySelector('[data-sleep-left]'); if (el) el.textContent = fmt((state.sleepUntil - Date.now()) / 1000) + ' 남음'; }
+}, 1000);
+
+/* ---------- 화면 업데이트 ---------- */
+function updatePlayUI() {
+  const playing = !audio.paused;
+  document.querySelectorAll('[data-pp-ic]').forEach(el => { el.innerHTML = playing ? ICON.pause : ICON.play; });
+  if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'; } catch (e) {} }
+}
+function updateProgress() {
+  const d = audio.duration || 0, c = audio.currentTime || 0;
+  const r = document.getElementById('seek');
+  if (r && !r.dataset.drag) r.value = d ? Math.round((c / d) * 1000) : 0;
+  const a = document.getElementById('tcur'); if (a) a.textContent = fmt(c);
+  const b = document.getElementById('tdur'); if (b) b.textContent = fmt(d);
+  const mb = document.querySelector('.minibar i'); if (mb) mb.style.width = (d ? (c / d) * 100 : 0) + '%';
+}
+function updateNow() {
+  if (location.hash === '#play') { renderPlayer(true); return; }
+  renderDock();
+  const cur = trackOf(currentId());
+  document.querySelectorAll('.bk[data-book]').forEach(b => b.classList.toggle('now', !!cur && b.dataset.book === cur.key && !state.selecting));
+}
+
+/* =========================================================
+   공통 조각
+   ========================================================= */
+function footerHTML() {
+  return `<footer class="ft nk">
+    <p>개인용 페이지예요. 책 목록과 표지는 이 폰의 브라우저에만 저장돼요.</p>
+    <p class="links"><a href="#settings">목록·표지 설정</a><a href="#guide-home">홈 화면에 추가하는 법</a><a href="#guide-lock">휴대폰 잠금 방법</a></p>
+  </footer>`;
+}
+function emptyHTML(text, who) { return `<div class="empty">${charImg(who || 'bunny', '')}<span>${text}</span></div>`; }
+function songsHTML(songs) { return songs && songs.length ? `<ul class="songs">${songs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''; }
+function thumbHTML(key) { return `<span class="th">${coverHTML(bookOf(key))}</span>`; }
+
+/* =========================================================
+   홈 — 책장
+   ========================================================= */
+function setupHTML() {
+  return `<section class="card">
+    <h2>처음 한 번만 해주세요</h2>
+    <p>받은 <b>준비 파일(zip)</b>을 고르면 책 목록과 표지가 한 번에 들어가요. 이 폰에만 저장돼요.</p>
+    <button type="button" class="bigbtn2" data-pack>준비 파일 고르기</button>
+    ${state.showPaste ? `
+      <label for="libtext" class="sr">책 목록 붙여넣기</label>
+      <textarea id="libtext" class="paste" placeholder="여기에 목록 글을 붙여넣어요" spellcheck="false"></textarea>
+      <button type="button" class="abtn main" style="justify-content:center;min-height:44px" data-libsave>목록 불러오기</button>
+      <div class="msg" role="status" id="libmsg"></div>` : `<button type="button" class="linkbtn" data-showpaste>파일 대신 목록 글을 붙여넣을래요</button>`}
+  </section>`;
+}
+function coverTipHTML() {
+  if (state.coverTipClosed || coverCount() > 0) return '';
+  return `<section class="card">
+    <h2>표지를 넣어볼까요?</h2>
+    <p>받은 준비 파일(zip)을 고르면 책장에 표지가 보여요.</p>
+    <div class="btns"><button type="button" class="abtn main" data-pack>${ICON.photo}표지 넣기</button><button type="button" class="abtn" data-covertipclose>나중에</button></div>
+  </section>`;
+}
+function bookBtnHTML(b) {
+  const kinds = bookKinds(b);
+  const cur = trackOf(currentId());
+  let ord = '';
+  let picked = false;
+  if (state.selecting) {
+    const ids = bookTrackIds(b, true);
+    const idxs = ids.map(id => state.picks.indexOf(id)).filter(i => i >= 0);
+    if (idxs.length) { picked = true; ord = `<span class="ord">${Math.min(...idxs) + 1}</span>`; }
+  }
+  const cls = ['bk', picked ? 'picked' : '', !state.selecting && cur && cur.key === b.key ? 'now' : '', kinds.length ? '' : 'noaudio'].filter(Boolean).join(' ');
+  return `<button type="button" class="${cls}" data-book="${b.key}" aria-label="${b.no}권 ${esc(b.title)}">
+    <span class="cv">${coverHTML(b)}<span class="no">${b.no}</span>${kinds.length ? `<span class="dots">${kinds.map(k => `<i class="${k}"></i>`).join('')}</span>` : ''}${ord}</span>
+    <span class="bt">${esc(b.title)}</span>
+  </button>`;
+}
+function shelvesHTML() {
+  const searching = !!state.q.trim();
+  const parts = SHELVES.map(s => {
+    const books = shelfBooks(s.id);
+    if (!books.length) return '';
+    const ids = idsOfBooks(books);
+    return `<section class="shelf" aria-label="${esc(s.id)} 칸">
+      <div class="shead">
+        <h2><span class="badge" style="background:${s.color}">${esc(s.id)}</span>${esc(s.name)} <span class="count">${books.length}권</span></h2>
+        <button type="button" class="sbtn2" data-shelfplay="${esc(s.id)}" ${ids.length ? '' : 'disabled'}>${ICON.playSm}이 칸 듣기</button>
+      </div>
+      <div class="row">${books.map(bookBtnHTML).join('')}</div>
+    </section>`;
+  }).join('');
+  if (!parts) return emptyHTML(searching ? '찾는 책이 없어요.<br>제목 일부, 권 번호, 곡 이름으로 찾아보세요.' : '책이 없어요.');
+  return parts;
+}
+function homeBodyHTML() {
+  if (!state.lib) return setupHTML();
+  const searching = !!state.q.trim();
+  if (state.view === 'lists' && !searching) return listsHTML();
+  const ids = allVisibleIds();
+  return `
+    ${coverTipHTML()}
+    <div class="kinds" role="group" aria-label="종류">
+      ${[['all', '전체'], ['A', '구연동화'], ['B', '뮤지컬동화']].map(([k, n]) => `<button type="button" class="kind k-${k}${state.kind === k ? ' on' : ''}" aria-pressed="${state.kind === k}" data-kind="${k}">${n}</button>`).join('')}
+    </div>
+    <div class="actions">
+      <button type="button" class="abtn main" data-playall ${ids.length ? '' : 'disabled'}>${ICON.playSm}${searching ? '찾은 것' : '모두'} 이어 듣기</button>
+      <button type="button" class="abtn" data-shuffleall ${ids.length ? '' : 'disabled'}>${ICON.shuffle}섞어 듣기</button>
+      <button type="button" class="abtn${state.selecting ? ' on' : ''}" aria-pressed="${state.selecting}" data-selmode>${ICON.select}${state.selecting ? '고르는 중' : '골라 듣기'}</button>
+    </div>
+    ${state.selecting ? `<p class="tip seltip">표지를 누르면 순서대로 골라져요.${state.kind === 'all' ? ' 위에서 구연동화나 뮤지컬동화를 먼저 누르면 그 종류만 골라져요.' : ' 지금은 ' + KIND_NAME[state.kind] + '만 골라져요.'}</p>` : ''}
+    ${shelvesHTML()}
+    ${searching ? '<p style="margin:14px 18px 0"><button type="button" class="abtn" data-qclear>검색 지우기</button></p>' : ''}`;
+}
+function renderHome() {
+  appEl.classList.toggle('selecting', state.selecting);
+  const total = state.lib ? state.lib.books.length : 0;
+  appEl.innerHTML = `
+    ${KEYS_IMG}
+    <header class="hd">
+      <div class="txt">
+        <span class="sub">${total ? '노래하는 도레미곰 · 리틀 도레미곰 · ' + total + '권' : '내 폰에만 저장되는 책 음원'}</span>
+        <h1>우리 집 책장</h1>
+      </div>
+      ${charImg('bunny', '')}
+    </header>
+    ${state.lib ? `<div class="searchbox" role="search">
+      <span class="sicon2" aria-hidden="true">${ICON.search}</span>
+      <label for="q" class="sr">책 제목·권 번호·곡 이름 검색</label>
+      <input type="search" id="q" placeholder="책 제목·권 번호·곡 이름" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="qclear" aria-label="검색어 지우기" data-qclear ${state.q ? '' : 'hidden'}>${ICON.close}</button>
+    </div>
+    <div class="views" role="group" aria-label="보기">
+      <button type="button" class="view${state.view === 'books' ? ' on' : ''}" aria-pressed="${state.view === 'books'}" data-view="books">책장</button>
+      <button type="button" class="view${state.view === 'lists' ? ' on' : ''}" aria-pressed="${state.view === 'lists'}" data-view="lists">내 목록 ${state.lists.length}</button>
+    </div>` : ''}
+    <div id="homebody">${homeBodyHTML()}</div>
+    ${footerHTML()}`;
+  renderDock();
+}
+function updateHomeBody() {
+  const el = document.getElementById('homebody'); if (!el) { renderHome(); return; }
+  const rows = Array.from(el.querySelectorAll('.row')).map(r => r.scrollLeft);
+  el.innerHTML = homeBodyHTML();
+  el.querySelectorAll('.row').forEach((r, i) => { if (rows[i]) r.scrollLeft = rows[i]; });
+  const c = document.querySelector('.qclear'); if (c) c.hidden = !state.q;
+  document.querySelectorAll('[data-view]').forEach(b => { const on = b.dataset.view === state.view && !state.q.trim(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  appEl.classList.toggle('selecting', state.selecting);
+  renderDock();
+}
+
+/* ---------- 책 창 ---------- */
+function openBookSheet(key) {
+  const b = bookOf(key); if (!b) return;
+  const s = shelfOf(b.shelf);
+  const has = k => !!b.files[k];
+  layerEl.innerHTML = `<div class="layer" data-layer><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(b.title)}">
+    <div class="bsh">
+      <span class="bcv">${coverHTML(b)}</span>
+      <div class="bi">
+        <span class="where"><span style="color:${s.color};font-weight:700">${esc(b.shelf)}</span> · ${b.no}권</span>
+        <b>${esc(b.title)}</b>
+        ${songsHTML(b.songs)}
+      </div>
+    </div>
+    ${bookKinds(b).length ? `<div class="kbtns">
+      <button type="button" class="kb A" data-bplay="${b.key}" data-k="A" ${has('A') ? '' : 'disabled'}>${ICON.playSm}구연동화</button>
+      <button type="button" class="kb B" data-bplay="${b.key}" data-k="B" ${has('B') ? '' : 'disabled'}>${ICON.playSm}뮤지컬동화</button>
+      <button type="button" class="kb AB" data-bplay="${b.key}" data-k="AB" ${has('A') && has('B') ? '' : 'disabled'}>둘 다</button>
+    </div>
+    <p class="tip" style="text-align:center;font-size:12px">구연동화·뮤지컬동화를 누르면 이 칸의 다음 책도 이어서 나와요.</p>` : '<p>이 책은 음원이 없어요.</p>'}
+    <div class="sheetbtns">
+      <button type="button" class="sbtn" data-badd="${b.key}" ${bookKinds(b).length ? '' : 'disabled'}>${ICON.plus}내 목록에 담기</button>
+      <button type="button" class="sbtn" data-bcover="${b.key}">${ICON.photo}표지 바꾸기</button>
+    </div>
+    <button type="button" class="sclose" data-close-layer>닫기</button>
+  </div></div>`;
+}
+
+/* ---------- 내 목록 ---------- */
+function listsHTML() {
+  const cards = state.lists.map(l => {
+    const ids = l.ids.filter(id => trackOf(id));
+    const keys = [...new Set(ids.map(id => trackOf(id).key))].slice(0, 3);
+    return `<div class="lcard">
+      <div class="top"><span class="thumbs">${keys.map(thumbHTML).join('')}</span><span class="name">${esc(l.name)} <span class="count">${ids.length}개</span></span></div>
+      <div class="btns">
+        <button type="button" class="abtn main" data-listplay="${esc(l.id)}" ${ids.length ? '' : 'disabled'}>${ICON.playSm}듣기</button>
+        <button type="button" class="abtn" data-listshuffle="${esc(l.id)}" ${ids.length ? '' : 'disabled'}>${ICON.shuffle}섞어</button>
+        <a class="abtn" href="#list/${esc(l.id)}">열어보기</a>
+      </div>
+    </div>`;
+  }).join('');
+  return `<section class="sec">
+    <div class="rowh"><h2>내 목록 <span class="count">${state.lists.length}/${MAX_LISTS}</span></h2></div>
+    ${state.lists.length ? `<div class="lists">${cards}</div>` : '<div style="margin:0 -18px">' + emptyHTML('아직 만든 목록이 없어요.<br>"잘 때", "차에서"처럼 만들어 보세요.', 'chick') + '</div>'}
+    ${state.lists.length < MAX_LISTS ? '<div style="margin-top:10px"><button type="button" class="newlist" data-newlist>' + ICON.plus + '새 목록 만들기</button></div>' : ''}
+    <p class="tip" style="margin:12px 0 0">책장에서 "골라 듣기"로 여러 권을 고르거나, 책을 눌러 "내 목록에 담기"로 넣을 수 있어요.</p>
+  </section>`;
+}
+function renderListPage(l) {
+  const ts = l.ids.map(trackOf).filter(Boolean);
+  appEl.classList.remove('selecting');
+  appEl.innerHTML = `
+    ${KEYS_IMG}
+    <div class="ptop">
+      <button type="button" class="iconbtn" aria-label="뒤로" data-home>${ICON.back}</button>
+      <h1 class="ptitle">${esc(l.name)} <span class="count">${ts.length}개</span></h1>
+    </div>
+    <section class="sec">
+      <div class="actions" style="margin:0 0 10px">
+        <button type="button" class="abtn main" data-listplay="${esc(l.id)}" ${ts.length ? '' : 'disabled'}>${ICON.playSm}처음부터 듣기</button>
+        <button type="button" class="abtn" data-listshuffle="${esc(l.id)}" ${ts.length ? '' : 'disabled'}>${ICON.shuffle}섞어 듣기</button>
+      </div>
+      ${ts.length ? `<div class="tlist">${ts.map(t => `
+        <div class="trow${currentId() === t.id ? ' now' : ''}">
+          ${thumbHTML(t.key)}
+          <button type="button" class="tt" data-listsong="${t.id}" data-list="${esc(l.id)}"><b>${esc(t.title)}</b><span>${shelfLabel(t.shelf)} ${t.no}권 · ${KIND_NAME[t.kind]}</span></button>
+          <button type="button" class="rmbtn" data-rm="${t.id}" data-list="${esc(l.id)}">빼기</button>
+        </div>`).join('')}</div>` : '<div style="margin:0 -18px">' + emptyHTML('아직 담긴 게 없어요.', 'chick') + '</div>'}
+    </section>
+    <section class="sec"><div class="sheetbtns">
+      <button type="button" class="sbtn" data-rename="${esc(l.id)}">이름 바꾸기</button>
+      <button type="button" class="sbtn danger" data-dellist="${esc(l.id)}">목록 지우기</button>
+    </div></section>
+    ${footerHTML()}`;
+  renderDock();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 아래 막대 ---------- */
+function renderDock() {
+  const h = location.hash;
+  if (state.selecting && (h === '' || h === '#') && state.lib) {
+    const n = state.picks.length;
+    dockEl.innerHTML = `<div class="dock"><div class="in">
+      <div class="info"><span><b>${n}개</b> 골랐어요</span><span>${n ? '<button type="button" data-picksclear>모두 빼기</button>' : ''}<button type="button" data-selmode>그만 고르기</button></span></div>
+      <div class="btns">
+        <button type="button" class="sb go" data-pickplay ${n ? '' : 'disabled'}>${ICON.playSm}듣기</button>
+        <button type="button" class="sb" data-pickshuffle ${n ? '' : 'disabled'}>${ICON.shuffle}섞어</button>
+        <button type="button" class="sb" data-picksave ${n ? '' : 'disabled'}>${ICON.plus}목록에 저장</button>
+      </div></div></div>`;
+    return;
+  }
+  const t = trackOf(currentId());
+  if (!t || h === '#play' || state.kid) { dockEl.innerHTML = ''; return; }
+  dockEl.innerHTML = `<div class="dock"><div class="in" style="gap:8px">
+    <div class="minibar"><i></i></div>
+    <div class="mini">
+      <span class="mth">${coverHTML(bookOf(t.key))}</span>
+      <button type="button" class="open" data-openplay><b>${esc(t.title)}</b><span>${KIND_NAME[t.kind]} · ${state.queue.idx + 1}/${state.queue.ids.length}</span></button>
+      <button type="button" class="pp" aria-label="재생/일시정지" data-pp><span data-pp-ic>${audio.paused ? ICON.play : ICON.pause}</span></button>
+      <button type="button" class="nx" aria-label="다음" data-next>${ICON.next}</button>
+    </div></div></div>`;
+  updateProgress();
+}
+
+/* =========================================================
+   듣는 화면
+   ========================================================= */
+function renderPlayer(soft) {
+  const t = trackOf(currentId());
+  if (!t) { location.replace('#'); return; }
+  const q = state.queue;
+  const b = bookOf(t.key);
+  const repLabel = { off: '반복 끄기', one: '한 곡 반복', all: '전체 반복' }[state.repeat];
+  const sleepOpts = [[null, '끄기'], ['15', '15분'], ['30', '30분'], ['60', '60분'], ['end', '이 곡 끝']];
+  const rest = q.ids.slice(q.idx + 1).map(trackOf).filter(Boolean).slice(0, 40);
+  const y = soft ? window.scrollY : 0;
+  appEl.classList.remove('selecting');
+  appEl.innerHTML = `
+    <div class="ptop">
+      <button type="button" class="iconbtn nk" aria-label="뒤로" data-home>${ICON.back}</button>
+      <h1 class="ptitle">${esc(q.label || '지금 듣는 중')}</h1>
+      <button type="button" class="iconbtn lockbtn nk" data-lock>${ICON.lock}아이 모드</button>
+    </div>
+    <div class="kidbar">${charImg('bear', '')}<span class="txt">아이 모드예요<br><span style="font-weight:400">다른 버튼은 잠겨 있어요</span></span><button type="button" data-unlock>${ICON.unlock} 풀기</button></div>
+
+    <div class="bigcv">${covers[t.key] ? `<img class="c" src="${covers[t.key]}" alt="${esc(t.title)} 표지">` : coverHTML(b)}${charImg(KIND_CHAR[t.kind], 'pal')}</div>
+    <div class="pinfo">
+      <span class="badge2 ${t.kind}">${KIND_NAME[t.kind]}</span>
+      <h2>${esc(t.title)}</h2>
+      <span class="sub2">${shelfLabel(t.shelf)} · ${t.no}권 · ${q.idx + 1} / ${q.ids.length}</span>
+      ${songsHTML(t.songs)}
+    </div>
+    <div class="seek nk">
+      <label for="seek" class="sr">재생 위치</label>
+      <input type="range" id="seek" min="0" max="1000" value="0">
+      <div class="times"><span id="tcur">0:00</span><span id="tdur">0:00</span></div>
+    </div>
+    <div class="ctrls">
+      <button type="button" class="cbtn nk" aria-label="10초 뒤로" data-back10>${ICON.back10}</button>
+      <button type="button" class="cbtn nk" aria-label="이전" data-prev>${ICON.prev}</button>
+      <button type="button" class="cbtn main" aria-label="재생/일시정지" data-pp><span data-pp-ic>${audio.paused ? ICON.play : ICON.pause}</span></button>
+      <button type="button" class="cbtn nk" aria-label="다음" data-next>${ICON.next}</button>
+      <button type="button" class="cbtn nk" aria-label="10초 앞으로" data-fwd10>${ICON.fwd10}</button>
+    </div>
+    ${state.error === t.id ? `<div class="err nk">이 음원을 불러오지 못했어요.<br>인터넷 연결을 확인하거나, 책의 QR 코드로 들어보세요.</div>` : ''}
+
+    <section class="sec nk">
+      <div class="toggles">
+        <button type="button" class="tg${state.repeat !== 'off' ? ' on' : ''}" data-repeat>${ICON.repeat}${repLabel}</button>
+        <button type="button" class="tg${q.shuffle ? ' on' : ''}" data-shuffle>${ICON.shuffle}섞어 듣기</button>
+        <button type="button" class="tg" data-addcur>${ICON.plus}목록에 담기</button>
+      </div>
+      <div class="sleep">
+        <div class="lbl"><span>잠자기 타이머</span><span data-sleep-left>${state.sleep === 'end' ? '이 곡 끝나면 멈춰요' : state.sleepUntil ? fmt((state.sleepUntil - Date.now()) / 1000) + ' 남음' : ''}</span></div>
+        <div class="opts">${sleepOpts.map(([v, n]) => `<button type="button" class="${state.sleep === v ? 'on' : ''}" data-sleep="${v === null ? 'off' : v}">${n}</button>`).join('')}</div>
+      </div>
+    </section>
+
+    <section class="sec nk">
+      <div class="rowh"><h2>다음 차례</h2><span class="count">${q.ids.length - q.idx - 1}개</span></div>
+      ${rest.length ? `<div class="tlist">${rest.map((r, i) => `
+        <button type="button" class="trow" data-jump="${q.idx + 1 + i}">
+          ${thumbHTML(r.key)}
+          <span class="tt"><b>${esc(r.title)}</b><span>${shelfLabel(r.shelf)} ${r.no}권 · ${KIND_NAME[r.kind]}</span></span>
+        </button>`).join('')}</div>` : '<div style="margin:0 -18px">' + emptyHTML(state.repeat === 'all' ? '마지막이에요. 끝나면 처음부터 다시 나와요.' : '이게 마지막이에요.', 'chick') + '</div>'}
+    </section>
+    ${footerHTML()}`;
+  document.body.classList.toggle('kid', state.kid);
+  dockEl.innerHTML = '';
+  updateProgress();
+  window.scrollTo(0, y);
+}
+
+/* ---------- 목록 창 ---------- */
+function closeLayer() { layerEl.innerHTML = ''; state.quiz = null; state.pending = null; }
+function newListId() { return 'l' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36); }
+function createList(name, ids) {
+  if (state.lists.length >= MAX_LISTS) return null;
+  const l = { id: newListId(), name: name.slice(0, LIST_NAME_MAX), ids: [...new Set(ids || [])] };
+  state.lists.push(l); save(); return l;
+}
+function openAddSheet(ids, message) {
+  state.pending = { ids: ids.slice() };
+  const single = ids.length === 1;
+  const opts = state.lists.map(l => {
+    const has = single && l.ids.includes(ids[0]);
+    return `<button type="button" class="pickopt${has ? ' in' : ''}" data-addto="${esc(l.id)}"><span class="nm">${esc(l.name)}</span><span class="st">${has ? '담겨 있어요 · 누르면 빼요' : l.ids.length + '개'}</span></button>`;
+  }).join('');
+  layerEl.innerHTML = `<div class="layer" data-layer><div class="sheet" role="dialog" aria-modal="true" aria-label="목록에 담기">
+    <h2>${single ? '어느 목록에 담을까요?' : ids.length + '개를 어느 목록에 담을까요?'}</h2>
+    ${state.lists.length ? `<div class="pickrow">${opts}</div>` : '<p>아직 목록이 없어요. 아래에서 새로 만들어 주세요.</p>'}
+    ${state.lists.length < MAX_LISTS ? `<form class="namebox" data-newform><label for="newname" class="sr">새 목록 이름</label><input id="newname" maxlength="${LIST_NAME_MAX}" placeholder="새 목록 이름 (예: 잘 때)" autocomplete="off"><button type="submit">만들기</button></form>` : `<p>목록은 ${MAX_LISTS}개까지 만들 수 있어요.</p>`}
+    <div class="msg ok" role="status">${message ? esc(message) : ''}</div>
+    <button type="button" class="sclose" data-close-layer>닫기</button>
+  </div></div>`;
+}
+function openNameSheet(listId) {
+  const l = listId ? listOf(listId) : null;
+  state.pending = { rename: listId || null };
+  layerEl.innerHTML = `<div class="layer" data-layer><div class="sheet" role="dialog" aria-modal="true" aria-label="목록 이름">
+    ${charImg('chick', 'sheetchar')}
+    <h2>${l ? '목록 이름 바꾸기' : '새 목록 만들기'}</h2>
+    <form class="namebox" data-nameform><label for="listname" class="sr">목록 이름</label><input id="listname" maxlength="${LIST_NAME_MAX}" value="${l ? esc(l.name) : ''}" placeholder="예: 잘 때, 차에서" autocomplete="off"><button type="submit">${l ? '바꾸기' : '만들기'}</button></form>
+    <div class="msg" role="status"></div>
+    <button type="button" class="sclose" data-close-layer>닫기</button>
+  </div></div>`;
+}
+function openDeleteSheet(listId) {
+  const l = listOf(listId); if (!l) return;
+  layerEl.innerHTML = `<div class="layer" data-layer><div class="sheet" role="dialog" aria-modal="true" aria-label="목록 지우기">
+    <h2>"${esc(l.name)}" 목록을 지울까요?</h2><p>목록만 지워지고, 책 음원은 그대로 있어요.</p>
+    <div class="sheetbtns"><button type="button" class="sbtn" data-close-layer>그대로 두기</button><button type="button" class="sbtn danger" data-dellistok="${esc(l.id)}">지우기</button></div>
+  </div></div>`;
+}
+
+/* ---------- 아이 모드 ---------- */
+function openLockSheet() {
+  layerEl.innerHTML = `<div class="layer" data-layer><div class="sheet" role="dialog" aria-modal="true" aria-label="아이 모드">
+    ${charImg('bear', 'sheetchar')}
+    <h2>아이 모드를 켤까요?</h2>
+    <p>재생·일시정지 버튼만 남고 나머지는 숨겨져요.<br>듣던 순서와 반복, 잠자기 타이머는 그대로예요.</p>
+    <div class="sheetbtns"><a class="sbtn" href="#guide-lock">휴대폰 잠금 방법</a><button type="button" class="sbtn go" data-lock-on>아이 모드 켜기</button></div>
+    <button type="button" class="sclose" data-close-layer>닫기</button>
+  </div></div>`;
+}
+function newQuiz() { state.quiz = { a: 2 + Math.floor(Math.random() * 8), b: 2 + Math.floor(Math.random() * 8), input: '' }; }
+function openUnlock(message) {
+  if (!state.quiz) newQuiz();
+  const q = state.quiz, ans = String(q.a * q.b);
+  const boxes = []; for (let i = 0; i < ans.length; i++) boxes.push(`<span>${esc(q.input[i] || '')}</span>`);
+  layerEl.innerHTML = `<div class="layer" data-layer data-kidlayer><div class="sheet" role="dialog" aria-modal="true" aria-label="아이 모드 풀기">
+    <h2>엄마 아빠만 풀 수 있어요</h2><p>아래 곱셈의 답을 눌러주세요</p>
+    <div class="quiz">${q.a} × ${q.b} = ?</div>
+    <div class="answer${message ? ' bad' : ''}">${boxes.join('')}</div>
+    <div class="msg" role="status">${message ? esc(message) : ''}</div>
+    <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" class="key" data-key="${n}">${n}</button>`).join('')}<span class="key blank"></span><button type="button" class="key" data-key="0">0</button><button type="button" class="key" data-key="del" aria-label="지우기">${ICON.erase}</button></div>
+    <button type="button" class="sclose" data-close-layer>닫기</button>
+  </div></div>`;
+}
+function pressKey(k) {
+  const q = state.quiz; if (!q) return;
+  const ans = String(q.a * q.b);
+  if (k === 'del') { q.input = q.input.slice(0, -1); openUnlock(); return; }
+  if (q.input.length >= ans.length) return;
+  q.input += k;
+  if (q.input.length < ans.length) { openUnlock(); return; }
+  if (q.input === ans) { state.kid = false; save(); document.body.classList.remove('kid'); closeLayer(); renderPlayer(true); }
+  else { newQuiz(); openUnlock('다시 해볼까요? 문제가 바뀌었어요.'); }
+}
+
+/* ---------- 설정·안내 ---------- */
+function subPage(title, body) {
+  appEl.classList.remove('selecting');
+  appEl.innerHTML = `${KEYS_IMG}
+    <div class="ptop"><button type="button" class="iconbtn" aria-label="뒤로" data-home>${ICON.back}</button><h1 class="ptitle">${esc(title)}</h1></div>
+    <div class="page">${body}</div>${footerHTML()}`;
+  renderDock();
+  window.scrollTo(0, 0);
+}
+function renderSettings() {
+  const n = state.lib ? state.lib.books.length : 0;
+  subPage('목록·표지 설정', `
+    <div class="box hi">
+      <h2 style="margin-top:0">표지</h2>
+      <p class="tip">지금 표지 <b>${coverCount()}장</b>${n ? ' / ' + n + '권' : ''}이 들어 있어요. 준비 파일(zip)을 다시 고르면 표지가 새로 들어가요. 한 권만 바꾸려면 책장에서 책을 누르고 "표지 바꾸기"를 눌러요.</p>
+      <div class="btns">
+        <button type="button" class="abtn main" data-pack>${ICON.photo}준비 파일 고르기</button>
+        <button type="button" class="abtn" data-coverclear>표지 모두 지우기</button>
+      </div>
+    </div>
+    <div class="box">
+      <h2 style="margin-top:0">책 목록</h2>
+      <p class="tip">목록 글을 고치고 "저장"을 누르면 바뀌어요. 내 목록에 담아둔 건 그대로 남아요.</p>
+      <label for="libtext" class="sr">책 목록</label>
+      <textarea id="libtext" class="paste" spellcheck="false">${esc(state.libText)}</textarea>
+      <div class="btns">
+        <button type="button" class="abtn main" data-libsave>저장</button>
+        <button type="button" class="abtn" data-libcopy>목록 글 복사 (백업)</button>
+      </div>
+      <div class="msg" role="status" id="libmsg"></div>
+    </div>
+    <div class="box">
+      <h2 style="margin-top:0">모두 지우기</h2>
+      <p class="tip">책 목록, 표지, 내 목록, 듣던 기록을 이 폰에서 모두 지워요.</p>
+      <button type="button" class="abtn" style="border-color:#C0563F;color:#8A2A18" data-wipe>모두 지우기</button>
+    </div>`);
+}
+function renderGuideHome() {
+  const kind = deviceKind();
+  const ios = `<div class="box${kind === 'ios' ? ' hi' : ''}"><h2 style="margin-top:0">아이폰</h2><ol><li><b>사파리</b>로 이 페이지를 열어요.</li><li>아래쪽 <b>공유 버튼</b>을 눌러요.</li><li><b>홈 화면에 추가</b>를 누르고 <b>추가</b>를 눌러요.</li></ol></div>`;
+  const and = `<div class="box${kind === 'android' ? ' hi' : ''}"><h2 style="margin-top:0">갤럭시</h2><ol><li><b>크롬</b>이나 <b>삼성 인터넷</b>으로 열어요.</li><li><b>점 3개</b>나 <b>메뉴</b>를 눌러요.</li><li><b>홈 화면에 추가</b>를 눌러요.</li></ol></div>`;
+  subPage('홈 화면에 추가하는 법', `<p>홈 화면에 추가하면 보라색 곰 아이콘으로 앱처럼 열려요. <b>목록과 표지는 브라우저마다 따로 저장돼서</b>, 아이폰은 홈 화면 아이콘으로 처음 열었을 때 준비 파일을 한 번 더 골라야 할 수 있어요.</p>${kind === 'android' ? and + ios : ios + and}`);
+}
+function renderGuideLock() {
+  subPage('휴대폰 잠금 방법', `
+    <p>앱 안의 <b>아이 모드</b>는 이 페이지의 버튼만 잠가요. 다른 앱으로 못 나가게 하려면 휴대폰 잠금 기능을 같이 써주세요.</p>
+    <div class="box"><h2 style="margin-top:0">아이폰 · 사용법 유도 접근</h2><ol><li><b>설정 › 손쉬운 사용 › 사용법 유도 접근</b>을 켜고 암호를 정해요.</li><li>이 페이지에서 <b>측면 버튼을 빠르게 세 번</b> 누르고 <b>시작</b>을 눌러요.</li><li>끝낼 때는 다시 세 번 누르고 암호를 넣어요.</li></ol></div>
+    <div class="box"><h2 style="margin-top:0">갤럭시 · 앱 고정</h2><ol><li><b>설정</b>에서 <b>앱 고정</b>을 검색해서 켜요.</li><li><b>최근 앱</b> 화면에서 위쪽 아이콘을 눌러 <b>이 앱 고정</b>을 눌러요.</li><li>풀 때는 <b>뒤로 + 최근 앱 버튼을 함께 길게</b> 눌러요.</li></ol></div>`);
+}
+
+/* =========================================================
+   화면 전환
+   ========================================================= */
+const appEl = document.getElementById('app');
+const layerEl = document.getElementById('layer');
+const dockEl = document.getElementById('dock');
+
+function route() {
+  if (state.kid) {
+    if (currentId() && trackOf(currentId())) { if (location.hash !== '#play') { location.replace('#play'); return; } }
+    else { state.kid = false; save(); }
+  }
+  if (!layerEl.querySelector('[data-kidlayer]')) closeLayer();
+  const h = location.hash;
+  document.body.classList.remove('kid');
+  if (h === '#settings') { renderSettings(); return; }
+  if (h === '#guide-home') { renderGuideHome(); return; }
+  if (h === '#guide-lock') { renderGuideLock(); return; }
+  const lm = h.match(/^#list\/([A-Za-z0-9]+)$/);
+  if (lm) { const l = listOf(lm[1]); if (l) renderListPage(l); else location.replace('#'); return; }
+  if (h === '#play' && state.lib && currentId() && trackOf(currentId())) { renderPlayer(false); return; }
+  renderHome();
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- 입력 ---------- */
+document.addEventListener('input', e => {
+  if (e.target && e.target.id === 'q') { state.q = e.target.value; updateHomeBody(); }
+  if (e.target && e.target.id === 'seek') {
+    e.target.dataset.drag = '1';
+    const d = audio.duration || 0;
+    if (d) audio.currentTime = (Number(e.target.value) / 1000) * d;
+  }
+});
+document.addEventListener('change', e => { if (e.target && e.target.id === 'seek') delete e.target.dataset.drag; });
+document.addEventListener('keydown', e => { if (e.target && e.target.id === 'q' && e.key === 'Enter') e.target.blur(); });
+
+document.addEventListener('submit', e => {
+  const f = e.target; if (!f || !f.matches) return;
+  e.preventDefault();
+  if (state.kid) return;
+  if (f.matches('[data-newform]')) {
+    const name = (f.querySelector('#newname').value || '').trim();
+    const ids = state.pending ? state.pending.ids : [];
+    if (!name) { openAddSheet(ids, ''); const m = layerEl.querySelector('.msg'); m.className = 'msg'; m.textContent = '목록 이름을 적어주세요.'; return; }
+    const l = createList(name, ids); if (!l) return;
+    afterAdded('"' + l.name + '" 목록을 만들고 담았어요.');
+    return;
+  }
+  if (f.matches('[data-nameform]')) {
+    const name = (f.querySelector('#listname').value || '').trim();
+    const msg = layerEl.querySelector('.msg');
+    if (!name) { if (msg) msg.textContent = '목록 이름을 적어주세요.'; return; }
+    const rid = state.pending && state.pending.rename;
+    if (rid) { const l = listOf(rid); if (l) { l.name = name.slice(0, LIST_NAME_MAX); save(); } closeLayer(); route(); }
+    else { const l = createList(name, []); closeLayer(); if (l) location.hash = 'list/' + l.id; }
+  }
+});
+function afterAdded(text) {
+  const wasSelecting = state.selecting;
+  state.selecting = false; state.picks = [];
+  closeLayer();
+  if (text) toast(text);
+  if (location.hash === '#play') return;
+  if (wasSelecting) { state.view = 'lists'; save(); renderHome(); window.scrollTo(0, 0); }
+  else updateHomeBody();
+}
+
+/* ---------- 버튼 ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, [data-layer]');
+  if (!t) return;
+  const d = t.dataset;
+  if ('layer' in d) { if (e.target === t) closeLayer(); return; }
+  if ('closeLayer' in d) { closeLayer(); return; }
+  if (d.key) { pressKey(d.key); return; }
+  if ('unlock' in d) { state.quiz = null; newQuiz(); openUnlock(); return; }
+  if ('pp' in d) { togglePlay(); return; }
+  if (state.kid) return;
+
+  if ('pack' in d) { document.getElementById('packfile').click(); return; }
+  if ('showpaste' in d) { state.showPaste = true; updateHomeBody(); return; }
+  if ('covertipclose' in d) { state.coverTipClosed = true; save(); updateHomeBody(); return; }
+  if ('coverclear' in d) { coverClear().then(() => { toast('표지를 모두 지웠어요.'); renderSettings(); }); return; }
+  if ('libsave' in d) {
+    const ta = document.getElementById('libtext'); const msg = document.getElementById('libmsg');
+    const err = setLibrary(ta ? ta.value : '');
+    if (err) { if (msg) { msg.className = 'msg'; msg.textContent = err; } return; }
+    if (location.hash === '#settings') { if (msg) { msg.className = 'msg ok'; msg.textContent = '저장했어요. 책 ' + state.lib.books.length + '권, 음원 ' + state.tracks.length + '개예요.'; } }
+    else renderHome();
+    return;
+  }
+  if ('libcopy' in d) {
+    const msg = document.getElementById('libmsg');
+    const done = () => { if (msg) { msg.className = 'msg ok'; msg.textContent = '복사했어요. 메모장이나 카톡 나에게 보내기에 붙여넣어 보관하세요.'; } };
+    const fallback = () => { const ta = document.getElementById('libtext'); ta.select(); try { document.execCommand('copy'); } catch (er) {} done(); };
+    try { navigator.clipboard.writeText(state.libText).then(done, fallback); } catch (er) { fallback(); }
+    return;
+  }
+  if ('wipe' in d) {
+    audio.pause(); audio.removeAttribute('src'); loadedId = '';
+    try { localStorage.removeItem(STORE_KEY); } catch (er) {}
+    coverClear().then(() => { location.replace('#'); location.reload(); });
+    return;
+  }
+
+  if ('home' in d) { location.hash = ''; return; }
+  if ('openplay' in d) { location.hash = 'play'; return; }
+  if ('qclear' in d) { state.q = ''; renderHome(); return; }
+  if (d.kind) { state.kind = d.kind; state.picks = state.picks.filter(id => kindOk(id.slice(-1))); save(); updateHomeBody(); return; }
+  if (d.view) { state.view = d.view; state.q = ''; state.selecting = false; state.picks = []; save(); renderHome(); return; }
+
+  if ('playall' in d) { startQueue(allVisibleIds(), null, (state.q.trim() ? '검색: ' + state.q.trim() : '모든 책') + ' · ' + kindText(), false); return; }
+  if ('shuffleall' in d) { startQueue(allVisibleIds(), null, (state.q.trim() ? '검색: ' + state.q.trim() : '모든 책') + ' · ' + kindText(), true); return; }
+  if (d.shelfplay) { const s = shelfOf(d.shelfplay); startQueue(idsOfBooks(shelfBooks(s.id)), null, s.id + ' 칸 · ' + kindText(), false); return; }
+  if ('selmode' in d) { state.selecting = !state.selecting; state.picks = []; updateHomeBody(); return; }
+  if (d.book) {
+    const b = bookOf(d.book); if (!b) return;
+    if (state.selecting) {
+      const ids = bookTrackIds(b, true);
+      if (!ids.length) { toast(bookKinds(b).length ? '이 책은 ' + kindText() + '가 없어요.' : '이 책은 음원이 없어요.'); return; }
+      const all = ids.every(id => state.picks.includes(id));
+      if (all) state.picks = state.picks.filter(id => !ids.includes(id));
+      else ids.forEach(id => { if (!state.picks.includes(id)) state.picks.push(id); });
+      updateHomeBody(); return;
+    }
+    openBookSheet(b.key); return;
+  }
+  if (d.bplay) {
+    const b = bookOf(d.bplay); if (!b) return;
+    if (d.k === 'AB') { startQueue([b.key + '-A', b.key + '-B'], null, b.title + ' · 둘 다', false); return; }
+    const ids = state.lib.books.filter(x => x.shelf === b.shelf && x.files[d.k]).map(x => x.key + '-' + d.k);
+    startQueue(ids, b.key + '-' + d.k, b.shelf + ' 칸 · ' + KIND_NAME[d.k], false); return;
+  }
+  if (d.badd) { const b = bookOf(d.badd); if (!b) return; const ids = bookTrackIds(b, true); openAddSheet(ids.length ? ids : bookTrackIds(b, false)); return; }
+  if (d.bcover) { state.coverFor = d.bcover; document.getElementById('onefile').click(); return; }
+  if ('picksclear' in d) { state.picks = []; updateHomeBody(); return; }
+  if ('pickplay' in d || 'pickshuffle' in d) { startQueue(state.picks.slice(), null, '고른 음원', 'pickshuffle' in d); return; }
+  if ('picksave' in d) { openAddSheet(state.picks.slice()); return; }
+
+  if ('newlist' in d) { openNameSheet(null); return; }
+  if (d.listplay || d.listshuffle) { const l = listOf(d.listplay || d.listshuffle); if (l) startQueue(l.ids, null, l.name, !!d.listshuffle); return; }
+  if (d.listsong) { const l = listOf(d.list); if (l) startQueue(l.ids, d.listsong, l.name, false); return; }
+  if (d.rm) { const l = listOf(d.list); if (l) { l.ids = l.ids.filter(x => x !== d.rm); save(); renderListPage(l); } return; }
+  if (d.rename) { openNameSheet(d.rename); return; }
+  if (d.dellist) { openDeleteSheet(d.dellist); return; }
+  if (d.dellistok) { state.lists = state.lists.filter(l => l.id !== d.dellistok); state.view = 'lists'; save(); closeLayer(); location.hash = ''; return; }
+  if (d.addto) {
+    const l = listOf(d.addto); const ids = state.pending ? state.pending.ids : [];
+    if (!l || !ids.length) return;
+    if (ids.length === 1 && l.ids.includes(ids[0])) { l.ids = l.ids.filter(x => x !== ids[0]); save(); openAddSheet(ids, '"' + l.name + '"에서 뺐어요.'); return; }
+    ids.forEach(id => { if (!l.ids.includes(id)) l.ids.push(id); }); save();
+    if (ids.length === 1) openAddSheet(ids, '"' + l.name + '"에 담았어요.'); else afterAdded('"' + l.name + '"에 ' + ids.length + '개를 담았어요.');
+    return;
+  }
+
+  if ('lock' in d) { openLockSheet(); return; }
+  if ('lockOn' in d) { state.kid = true; save(); closeLayer(); renderPlayer(true); return; }
+  if ('addcur' in d) { const id = currentId(); if (id) openAddSheet([id]); return; }
+  if ('repeat' in d) { state.repeat = { off: 'one', one: 'all', all: 'off' }[state.repeat]; save(); renderPlayer(true); return; }
+  if ('shuffle' in d) { setShuffle(!(state.queue && state.queue.shuffle)); return; }
+  if (d.sleep) { setSleep(d.sleep === 'off' ? null : d.sleep); return; }
+  if ('prev' in d) { prevTrack(); return; }
+  if ('next' in d) { nextTrack(false); return; }
+  if ('back10' in d) { audio.currentTime = Math.max(0, audio.currentTime - 10); return; }
+  if ('fwd10' in d) { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); return; }
+  if (d.jump) { goTo(Number(d.jump), true); window.scrollTo(0, 0); return; }
+});
+
+route();
+coverLoadAll().then(() => { if (Object.keys(covers).length) route(); });
+</script>
+</body>
+</html>
